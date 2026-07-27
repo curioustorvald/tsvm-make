@@ -1,0 +1,28 @@
+{
+  "tsfVersion": "1.0",
+  "name": "make",
+  "summary": "Build targets from a Makefile (a subset of GNU Make)",
+  "description": "TerranMAKE reads a Makefile of rules (target: prerequisites + a TAB-indented recipe) and brings the requested targets up to date, running each recipe through the shell. Supports variables (= := ?= +=), automatic variables ($@ $< $^ $?), and the .PHONY / .SILENT / .IGNORE special targets. It does NOT support conditionals, loops, functions or pattern/implicit rules. Because TSVM disks expose no modification times, staleness is decided by hashing each prerequisite's contents (recorded in .tmake.state): a target is rebuilt when it is missing, phony, or a prerequisite's contents changed.",
+  "symbols": {
+    "file":     { "kind": "option", "short": "-f", "summary": "Read the named file as the makefile (default: Makefile)" },
+    "dir":      { "kind": "option", "short": "-C", "summary": "Change to the named directory before doing anything" },
+    "dryrun":   { "kind": "option", "short": "-n", "summary": "Print the recipes that would run without executing them" },
+    "silent":   { "kind": "option", "short": "-s", "summary": "Do not echo recipe lines" },
+    "always":   { "kind": "option", "short": "-B", "summary": "Unconditionally rebuild every target" },
+    "ignore":   { "kind": "option", "short": "-i", "summary": "Ignore errors returned by recipes" },
+    "keep":     { "kind": "option", "short": "-k", "summary": "Keep going past a failed target where possible" },
+    "help":     { "kind": "option", "short": "-h", "summary": "Show usage and exit" },
+    "version":  { "kind": "option", "short": "-v", "summary": "Show version and exit" },
+    "options":  { "kind": "group", "summary": "Options", "members": ["file", "dir", "dryrun", "silent", "always", "ignore", "keep", "help", "version"] },
+    "target":   { "kind": "positional", "type": "string", "name": "TARGET", "summary": "Target(s) to build; defaults to the first rule in the makefile" },
+    "override": { "kind": "positional", "type": "string", "name": "VAR=value", "summary": "Override a makefile variable from the command line" }
+  },
+  "synopsis": {
+    "type": "sequence",
+    "children": [
+      { "type": "repeat", "child": { "type": "reference", "symbol": "options" } },
+      { "type": "repeat", "child": { "type": "reference", "symbol": "target" } },
+      { "type": "repeat", "child": { "type": "reference", "symbol": "override" } }
+    ]
+  }
+}
